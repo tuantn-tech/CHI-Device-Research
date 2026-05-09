@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHI Center — Equipment & Device Research</title>
+<style>
+:root{
+  --teal:#028090;--mint:#02C39A;--dark:#0B2B3A;--muted:#5A7D87;
+  --light:#E8F6F5;--amber:#B85C00;--abg:#FFF3E0;--purple:#5C3B8A;
+  --pbg:#F0EAF8;--coral:#C0392B;--cbg:#FDECEA;--green:#1A7048;
+  --gbg:#E3F5ED;--cog:#1A6E8A;--cogbg:#E3F4FA;--mov:#1A6E3A;
+  --movbg:#E3F5EC;--gray:#F4F9F9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#F4F8F9;color:var(--dark)}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ─── HEADER ─── */
+.hdr{background:var(--dark);padding:24px 32px 18px;border-bottom:3px solid var(--mint)}
+.hdr-wrap{max-width:1040px;margin:0 auto}
+.hdr-ey{font-size:10px;color:var(--mint);letter-spacing:.22em;font-weight:700;margin-bottom:5px}
+.hdr-ti{font-size:22px;font-weight:700;color:#fff;margin-bottom:3px}
+.hdr-su{font-size:12px;color:#7AA8B2}
+.hdr-date{font-size:11px;color:#4A7080;margin-top:4px}
+
+/* ─── TABS ─── */
+.top-tabs{background:#fff;border-bottom:2px solid #D0E8E5;display:flex;position:sticky;top:0;z-index:100}
+.tt{padding:13px 22px;border:none;border-bottom:3px solid transparent;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .15s;margin-bottom:-2px;white-space:nowrap}
+.tt.on{color:var(--teal);border-bottom-color:var(--teal);font-weight:700}
+.abar{background:#fff;border-bottom:1px solid #D0E8E5;overflow-x:auto;display:flex;white-space:nowrap}
+.at{padding:12px 16px;border:none;border-bottom:3px solid transparent;background:none;cursor:pointer;font-size:12px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:6px;transition:all .15s;margin-bottom:-1px;white-space:nowrap}
+.at .cnt-badge{background:#ccc;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700}
+
+/* ─── MAIN WRAP ─── */
+.main{max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+
+/* ─── AXIS DESC ─── */
+.axis-desc{border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;border-left:4px solid;line-height:1.5}
+.legend{display:flex;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.leg-dot{width:10px;height:10px;border-radius:2px;display:inline-block;flex-shrink:0}
+
+/* ─── DEVICE CARD ─── */
+.dcard{background:#fff;border-radius:10px;border:1px solid #D0E8E5;margin-bottom:14px;overflow:hidden;transition:box-shadow .2s}
+.dcard:hover{box-shadow:0 2px 16px rgba(2,128,144,.1)}
+.dcard-head{display:grid;grid-template-columns:128px 1fr 36px;cursor:pointer;border:none;background:none;width:100%;text-align:left}
+.dimg{display:flex;align-items:center;justify-content:center;min-height:112px;background:#F0F7F8;border-right:1px solid #E0EEF0;padding:8px;flex-direction:column;gap:6px}
+.dimg-src{font-size:9px;color:var(--muted);text-align:center;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dinfo{padding:13px 14px}
+.dname{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:3px}
+.dbrand{font-size:11px;color:var(--muted);margin-bottom:6px}
+.dbadges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.pill{font-size:10px;font-weight:700;color:#fff;border-radius:3px;padding:2px 8px;white-space:nowrap;display:inline-block}
+.pri-tag{font-size:10px;font-weight:700;border-radius:4px;padding:2px 8px;white-space:nowrap;display:inline-block}
+.mpills{display:flex;flex-wrap:wrap;gap:4px}
+.mp{font-size:10px;border-radius:4px;padding:2px 7px;display:inline-block}
+.dcaret{padding:14px 12px;display:flex;align-items:flex-start;font-size:16px;color:var(--muted);padding-top:16px;flex-shrink:0}
+
+/* ─── EXPAND ─── */
+.dexp{border-top:1px solid #EBF4F5;padding:18px}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+.sec-title{font-size:10px;font-weight:700;letter-spacing:.1em;margin-bottom:10px;padding-bottom:5px;border-bottom:2px solid}
+table.specs{width:100%;border-collapse:collapse}
+table.specs tr:nth-child(even) td{background:#F7FAFA}
+table.specs td{padding:6px 8px;font-size:11px;border-bottom:1px solid #EBF4F5;line-height:1.4;vertical-align:top}
+table.specs td:first-child{font-weight:600;color:var(--muted);width:43%;white-space:nowrap}
+.ev-box{background:#EEF8F2;border-radius:7px;padding:11px 13px;margin-bottom:10px}
+.ev-title{font-size:10px;font-weight:700;color:var(--green);letter-spacing:.08em;margin-bottom:5px}
+.ev-body{font-size:12px;color:var(--dark);line-height:1.6}
+.uc-box{border-radius:7px;padding:11px 13px;margin-bottom:10px}
+.uc-title{font-size:10px;font-weight:700;letter-spacing:.08em;margin-bottom:5px}
+.uc-body{font-size:12px;color:var(--dark);line-height:1.6}
+.note-box{background:#FFF8E1;border-left:3px solid #F9A825;border-radius:5px;padding:9px 13px;font-size:11px;color:#5A4A00;line-height:1.55;margin-bottom:10px}
+.src-box{background:#F0F7F8;border:1px solid #C0D8DC;border-radius:5px;padding:8px 12px;font-size:11px}
+.src-box strong{color:var(--teal)}
+.src-box a{color:var(--teal);word-break:break-all}
+
+/* ─── COST TAB ─── */
+.bg4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:700px){.bg4{grid-template-columns:repeat(2,1fr)}}
+.bc{border-radius:8px;padding:14px 15px}
+.bc-label{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.06em;margin-bottom:6px;text-transform:uppercase}
+.bc-val{font-size:18px;font-weight:700;margin-bottom:2px}
+.bc-sub{font-size:11px;color:var(--muted)}
+.warn{background:#FFF8E1;border-left:3px solid #F9A825;border-radius:5px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#5A4A00;line-height:1.6}
+.filters{display:flex;gap:9px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.filters label{font-size:12px;color:var(--muted);font-weight:600}
+select{font-size:12px;padding:5px 9px;border-radius:5px;border:1px solid #C0D8DC;background:#fff;color:var(--dark);cursor:pointer}
+.tw{overflow-x:auto;border-radius:8px;border:1px solid #D0E8E5;margin-bottom:20px}
+table.ct{width:100%;border-collapse:collapse;font-size:11.5px}
+table.ct thead tr{background:var(--dark)}
+table.ct th{padding:9px 11px;text-align:left;color:#fff;font-weight:600;font-size:10.5px;white-space:nowrap;letter-spacing:.03em}
+table.ct tbody tr:nth-child(even){background:#F7FAFA}
+table.ct td{padding:8px 10px;border-bottom:1px solid #EBF4F5;vertical-align:middle}
+.bundle{background:var(--dark);border-radius:8px;padding:18px 20px}
+.bundle-head{font-size:11px;font-weight:700;color:var(--mint);letter-spacing:.1em;margin-bottom:14px}
+.bundle-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.bundle-cols{grid-template-columns:1fr}}
+.bcol{background:rgba(255,255,255,.05);border-radius:6px;padding:13px 15px}
+.brow{display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px}
+.btotal{border-top:1px solid rgba(255,255,255,.15);margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+
+/* ─── FOOTER ─── */
+.footer-dark{background:var(--dark);border-radius:8px;padding:16px 20px;margin-top:24px}
+.footer-head{font-size:10px;font-weight:700;color:var(--mint);letter-spacing:.12em;margin-bottom:10px}
+.footer-row{display:flex;gap:8px;margin-bottom:7px;font-size:11.5px;color:#A8CCD2;line-height:1.6}
+.page-footer{text-align:center;padding:24px 16px;font-size:11px;color:var(--muted);border-top:1px solid #D0E8E5;margin-top:32px}
+
+@media(max-width:680px){
+  .exp-grid{grid-template-columns:1fr}
+  .dcard-head{grid-template-columns:100px 1fr 30px}
+  .dimg{min-height:90px}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-wrap">
+    <div class="hdr-ey">CHITTA GROUP · CHI CENTER</div>
+    <div class="hdr-ti">Equipment &amp; Device Research</div>
+    <div class="hdr-su">Hình minh họa · Thông số kỹ thuật · So sánh giá · Nguồn tham khảo</div>
+    <div class="hdr-date">6 trục Healthspan · Evidence Review 2024–2025 · Cập nhật tháng 5/2026</div>
+  </div>
+</div>
+
+<div class="top-tabs">
+  <button class="tt on" onclick="showTab('d',this)">📋 Thiết bị theo trục</button>
+  <button class="tt" onclick="showTab('c',this)">💰 Bảng tổng hợp &amp; so sánh giá</button>
+</div>
+<div id="abar" class="abar"></div>
+
+<div class="main">
+  <div id="dtab"></div>
+  <div id="ctab" style="display:none"></div>
+</div>
+
+<div class="page-footer">
+  Chitta Healthspan Intelligence Center · CHI Center · TID Building, 4 Liễu Giai, Hà Nội<br>
+  Tài liệu nghiên cứu nội bộ · Chitta Group · Confidential
+</div>
+
+<script>
+// ── SVG ILLUSTRATIONS ──────────────────────────────────────────────
+const SVG = {
+inbody:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="72" width="100" height="28" rx="4" fill="#1A3A4A" stroke="#028090" stroke-width="1.5"/><rect x="10" y="72" width="100" height="8" rx="4" fill="#028090"/><rect x="14" y="80" width="40" height="18" rx="3" fill="#0D2B38" stroke="#02C39A" stroke-width="1"/><rect x="66" y="80" width="40" height="18" rx="3" fill="#0D2B38" stroke="#02C39A" stroke-width="1"/><line x1="34" y1="80" x2="34" y2="98" stroke="#02C39A" stroke-width="0.4" opacity=".5"/><line x1="14" y1="89" x2="54" y2="89" stroke="#02C39A" stroke-width="0.4" opacity=".5"/><line x1="86" y1="80" x2="86" y2="98" stroke="#02C39A" stroke-width="0.4" opacity=".5"/><line x1="66" y1="89" x2="106" y2="89" stroke="#02C39A" stroke-width="0.4" opacity=".5"/><rect x="57" y="18" width="6" height="54" rx="3" fill="#1A3A4A" stroke="#5A7D87" stroke-width="1"/><rect x="28" y="12" width="64" height="14" rx="7" fill="#028090" stroke="#02C39A" stroke-width="1.2"/><rect x="28" y="14" width="18" height="10" rx="5" fill="#02C39A"/><rect x="74" y="14" width="18" height="10" rx="5" fill="#02C39A"/><rect x="44" y="36" width="32" height="22" rx="3" fill="#0A1F2A" stroke="#028090" stroke-width="1"/><rect x="46" y="38" width="28" height="18" rx="2" fill="#031520"/><text x="60" y="47" text-anchor="middle" font-size="5" fill="#02C39A" font-weight="700" font-family="sans-serif">InBody</text><line x1="48" y1="50" x2="72" y2="50" stroke="#028090" stroke-width="0.5"/><text x="60" y="54" text-anchor="middle" font-size="3.5" fill="#7AA8B2" font-family="sans-serif">570</text></svg>`,
+pnoe:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="15" width="70" height="55" rx="8" fill="#0B2B3A" stroke="#B85C00" stroke-width="2"/><rect x="25" y="15" width="70" height="16" rx="8" fill="#B85C00"/><rect x="25" y="23" width="70" height="8" fill="#B85C00"/><text x="60" y="27" text-anchor="middle" font-size="8" fill="#fff" font-weight="700" font-family="sans-serif">PNOĒ</text><rect x="32" y="36" width="56" height="28" rx="4" fill="#061218" stroke="#B85C00" stroke-width="1"/><polyline points="36,56 40,48 44,58 48,44 52,54 56,46 60,50 64,42 68,52 72,48 76,56 80,50 84,56" fill="none" stroke="#F9A825" stroke-width="1.5" stroke-linejoin="round"/><text x="60" y="41" text-anchor="middle" font-size="4" fill="#7AA8B2" font-family="sans-serif">VO₂ / RMR / Metabolism</text><rect x="45" y="70" width="30" height="10" rx="5" fill="#5A7D87" stroke="#B85C00" stroke-width="1"/><line x1="75" y1="75" x2="95" y2="75" stroke="#5A7D87" stroke-width="3" stroke-linecap="round"/><ellipse cx="96" cy="75" rx="5" ry="8" fill="#B85C00" stroke="#F9A825" stroke-width="1"/><circle cx="35" cy="79" r="3" fill="#02C39A"/><circle cx="44" cy="79" r="3" fill="#028090"/></svg>`,
+lingo:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="72" rx="28" ry="14" fill="#E8D5C0" stroke="#C4A882" stroke-width="1"/><rect x="32" y="58" width="56" height="28" rx="14" fill="#E8D5C0" stroke="#C4A882" stroke-width="1"/><rect x="40" y="52" width="40" height="28" rx="6" fill="#fff" stroke="#028090" stroke-width="1.5"/><circle cx="60" cy="66" r="14" fill="none" stroke="#028090" stroke-width="1" stroke-dasharray="3 2"/><circle cx="60" cy="66" r="8" fill="#028090"/><circle cx="60" cy="66" r="5" fill="#02C39A"/><rect x="38" y="53" width="44" height="10" rx="3" fill="#0B2B3A"/><text x="60" y="60" text-anchor="middle" font-size="6" fill="#02C39A" font-weight="700" font-family="sans-serif">104 mg/dL ↗</text><text x="60" y="90" text-anchor="middle" font-size="5.5" fill="#028090" font-weight="700" font-family="sans-serif">LINGO by Abbott</text></svg>`,
+oura:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="45" y="30" width="30" height="55" rx="15" fill="#E8C9A8" stroke="#C4A078" stroke-width="1"/><rect x="38" y="52" width="44" height="18" rx="9" fill="#2A2A2A" stroke="#888" stroke-width="1.5"/><rect x="40" y="54" width="40" height="14" rx="7" fill="#1A1A1A"/><circle cx="51" cy="61" r="2.5" fill="#02C39A" opacity=".9"/><circle cx="60" cy="61" r="2.5" fill="#028090" opacity=".9"/><circle cx="69" cy="61" r="2.5" fill="#02C39A" opacity=".9"/><rect x="40" y="54" width="40" height="5" rx="2" fill="#3A3A3A" opacity=".5"/><circle cx="60" cy="61" r="8" fill="none" stroke="#02C39A" stroke-width="0.5" opacity=".4"/><rect x="22" y="15" width="40" height="22" rx="5" fill="#0B2B3A" stroke="#5C3B8A" stroke-width="1.2"/><text x="42" y="24" text-anchor="middle" font-size="5" fill="#A8B0D8" font-family="sans-serif">HRV (rMSSD)</text><text x="42" y="33" text-anchor="middle" font-size="9" fill="#5C3B8A" font-weight="700" font-family="sans-serif">58 ms</text><rect x="58" y="15" width="40" height="22" rx="5" fill="#0B2B3A" stroke="#02C39A" stroke-width="1.2"/><text x="78" y="24" text-anchor="middle" font-size="5" fill="#A8C8D0" font-family="sans-serif">Readiness</text><text x="78" y="33" text-anchor="middle" font-size="9" fill="#02C39A" font-weight="700" font-family="sans-serif">84</text></svg>`,
+whoop:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="45" width="60" height="40" rx="20" fill="#E8C9A8" stroke="#C4A078" stroke-width="1"/><rect x="18" y="38" width="84" height="14" rx="4" fill="#1A1A1A" stroke="#333" stroke-width="1"/><rect x="18" y="68" width="84" height="14" rx="4" fill="#1A1A1A" stroke="#333" stroke-width="1"/><rect x="30" y="38" width="60" height="44" rx="6" fill="#111" stroke="#02C39A" stroke-width="1.5"/><circle cx="50" cy="78" r="4" fill="#02C39A" opacity=".8"/><circle cx="60" cy="78" r="4" fill="#028090" opacity=".8"/><circle cx="70" cy="78" r="4" fill="#02C39A" opacity=".8"/><rect x="34" y="42" width="52" height="30" rx="4" fill="#0D0D0D"/><text x="60" y="55" text-anchor="middle" font-size="11" fill="#02C39A" font-weight="700" font-family="sans-serif">W</text><rect x="34" y="60" width="52" height="10" rx="2" fill="#1A2A1A"/><rect x="34" y="60" width="39" height="10" rx="2" fill="#02C39A" opacity=".7"/><text x="60" y="68" text-anchor="middle" font-size="5.5" fill="#fff" font-weight="700" font-family="sans-serif">Recovery 75%</text></svg>`,
+polar:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="38" width="90" height="34" rx="10" fill="#1A1A1A" stroke="#C0392B" stroke-width="2"/><rect x="15" y="43" width="90" height="5" rx="0" fill="#111" opacity=".5"/><rect x="15" y="62" width="90" height="5" rx="0" fill="#111" opacity=".5"/><rect x="36" y="34" width="48" height="42" rx="8" fill="#111" stroke="#C0392B" stroke-width="1.5"/><rect x="38" y="36" width="44" height="38" rx="6" fill="#0D0D0D"/><circle cx="60" cy="52" r="12" fill="none" stroke="#C0392B" stroke-width="1.5"/><text x="60" y="57" text-anchor="middle" font-size="10" fill="#C0392B" font-weight="700" font-family="sans-serif">P</text><polyline points="40,68 44,68 46,60 48,74 50,62 52,68 56,68 60,56 62,72 64,68 68,68" fill="none" stroke="#C0392B" stroke-width="1.5" stroke-linejoin="round"/><circle cx="22" cy="55" r="5" fill="#C0392B"/><circle cx="98" cy="55" r="5" fill="#C0392B"/></svg>`,
+watchpat:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="35" width="55" height="38" rx="8" fill="#0B2B3A" stroke="#028090" stroke-width="1.5"/><rect x="10" y="37" width="51" height="34" rx="6" fill="#061218"/><rect x="12" y="39" width="47" height="28" rx="4" fill="#0A1F2A"/><text x="35" y="47" text-anchor="middle" font-size="5" fill="#028090" font-family="sans-serif">Sleep Test</text><polyline points="14,58 18,54 22,60 26,50 30,58 34,54 38,58 42,52 46,58 50,54 54,58" fill="none" stroke="#02C39A" stroke-width="1.2"/><text x="35" y="66" text-anchor="middle" font-size="4.5" fill="#5A7D87" font-family="sans-serif">AHI: 4.2 /hr</text><rect x="75" y="42" width="38" height="26" rx="13" fill="#0B2B3A" stroke="#028090" stroke-width="1.5"/><circle cx="86" cy="56" r="3" fill="#C0392B" opacity=".8"/><circle cx="98" cy="56" r="3" fill="#028090" opacity=".8"/><circle cx="110" cy="56" r="3" fill="#02C39A" opacity=".8"/><path d="M63,55 Q70,60 75,55" fill="none" stroke="#5A7D87" stroke-width="1.5"/></svg>`,
+heartmath:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="10" width="80" height="60" rx="8" fill="#0B2B3A" stroke="#8B4FA0" stroke-width="2"/><rect x="22" y="12" width="76" height="56" rx="6" fill="#061218"/><text x="60" y="23" text-anchor="middle" font-size="6" fill="#8B4FA0" font-weight="700" font-family="sans-serif">HRV COHERENCE</text><rect x="28" y="26" width="64" height="8" rx="4" fill="#0D1E28"/><rect x="28" y="26" width="48" height="8" rx="4" fill="#8B4FA0" opacity=".8"/><text x="60" y="32" text-anchor="middle" font-size="5" fill="#fff" font-family="sans-serif">HIGH — 0.75</text><path d="M28,50 Q36,36 44,50 Q52,64 60,50 Q68,36 76,50 Q84,64 92,50" fill="none" stroke="#8B4FA0" stroke-width="2.5" stroke-linejoin="round"/><path d="M58,44 Q60,41 62,44 Q64,41 66,44 Q66,47 60,51 Q54,47 54,44 Q56,41 58,44Z" fill="#C0392B" opacity=".8"/><text x="60" y="60" text-anchor="middle" font-size="5" fill="#7AA8B2" font-family="sans-serif">Breathing Guide</text><path d="M20,45 Q12,55 18,75" fill="none" stroke="#5A7D87" stroke-width="2" stroke-dasharray="3 2"/><circle cx="18" cy="76" r="5" fill="#8B4FA0" stroke="#5C3B8A" stroke-width="1"/></svg>`,
+cnsvs:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="10" width="90" height="62" rx="6" fill="#0B2B3A" stroke="#028090" stroke-width="1.5"/><rect x="17" y="12" width="86" height="58" rx="5" fill="#061520"/><rect x="20" y="15" width="80" height="10" rx="3" fill="#0D2A3A"/><text x="60" y="23" text-anchor="middle" font-size="5.5" fill="#028090" font-weight="700" font-family="sans-serif">CNS Vital Signs</text><text x="22" y="33" font-size="4.5" fill="#7AA8B2" font-family="sans-serif">Memory</text><rect x="47" y="29" width="50" height="5" rx="2" fill="#0D2A3A"/><rect x="47" y="29" width="38" height="5" rx="2" fill="#028090" opacity=".8"/><text x="22" y="42" font-size="4.5" fill="#7AA8B2" font-family="sans-serif">Attention</text><rect x="47" y="38" width="50" height="5" rx="2" fill="#0D2A3A"/><rect x="47" y="38" width="44" height="5" rx="2" fill="#02C39A" opacity=".8"/><text x="22" y="51" font-size="4.5" fill="#7AA8B2" font-family="sans-serif">Processing</text><rect x="47" y="47" width="50" height="5" rx="2" fill="#0D2A3A"/><rect x="47" y="47" width="32" height="5" rx="2" fill="#B85C00" opacity=".8"/><text x="22" y="60" font-size="4.5" fill="#7AA8B2" font-family="sans-serif">Executive</text><rect x="47" y="56" width="50" height="5" rx="2" fill="#0D2A3A"/><rect x="47" y="56" width="40" height="5" rx="2" fill="#5C3B8A" opacity=".8"/><rect x="70" y="27" width="24" height="14" rx="3" fill="#0D2A3A" stroke="#028090" stroke-width="1"/><text x="82" y="32" text-anchor="middle" font-size="4" fill="#7AA8B2" font-family="sans-serif">NCI</text><text x="82" y="39" text-anchor="middle" font-size="8" fill="#02C39A" font-weight="700" font-family="sans-serif">86</text><rect x="52" y="72" width="16" height="8" rx="1" fill="#1A3A4A"/><rect x="40" y="79" width="40" height="5" rx="2" fill="#1A3A4A"/></svg>`,
+moca:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="8" width="76" height="68" rx="6" fill="#1A1A2E" stroke="#C0392B" stroke-width="1.5"/><rect x="24" y="10" width="72" height="64" rx="5" fill="#0D0D1E"/><rect x="26" y="12" width="68" height="10" rx="3" fill="#1A1A3A"/><text x="60" y="20" text-anchor="middle" font-size="5.5" fill="#C0392B" font-weight="700" font-family="sans-serif">Montreal Cognitive Assessment</text><circle cx="42" cy="42" r="9" fill="none" stroke="#C0392B" stroke-width="1"/><line x1="42" y1="33" x2="42" y2="38" stroke="#C0392B" stroke-width="1.5"/><line x1="42" y1="42" x2="47" y2="42" stroke="#C0392B" stroke-width="1.5"/><rect x="58" y="32" width="30" height="22" rx="4" fill="#1A1A3A" stroke="#C0392B" stroke-width="1"/><text x="73" y="41" text-anchor="middle" font-size="5" fill="#888" font-family="sans-serif">Score</text><text x="73" y="51" text-anchor="middle" font-size="11" fill="#C0392B" font-weight="700" font-family="sans-serif">26</text><text x="73" y="56" text-anchor="middle" font-size="4" fill="#888" font-family="sans-serif">/30</text><text x="28" y="62" font-size="4" fill="#5A7D87" font-family="sans-serif">FACE · VELVET · CHURCH · DAISY</text><circle cx="60" cy="80" r="4" fill="#1A1A2E" stroke="#444" stroke-width="1"/></svg>`,
+fms:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="60" width="104" height="12" rx="3" fill="#8B6914" stroke="#6B4E14" stroke-width="1"/><rect x="8" y="55" width="104" height="6" rx="2" fill="#D4A843"/><line x1="20" y1="55" x2="20" y2="61" stroke="#6B4E14" stroke-width="1"/><line x1="40" y1="55" x2="40" y2="61" stroke="#6B4E14" stroke-width="1"/><line x1="60" y1="55" x2="60" y2="61" stroke="#6B4E14" stroke-width="1"/><line x1="80" y1="55" x2="80" y2="61" stroke="#6B4E14" stroke-width="1"/><line x1="100" y1="55" x2="100" y2="61" stroke="#6B4E14" stroke-width="1"/><rect x="8" y="20" width="8" height="36" rx="2" fill="#8B6914"/><rect x="104" y="20" width="8" height="36" rx="2" fill="#8B6914"/><rect x="8" y="18" width="104" height="6" rx="3" fill="#D4A843" stroke="#8B6914" stroke-width="1"/><rect x="28" y="22" width="64" height="30" rx="4" fill="#fff" stroke="#1A6E3A" stroke-width="1.5"/><text x="60" y="30" text-anchor="middle" font-size="6" fill="#1A6E3A" font-weight="700" font-family="sans-serif">FMS Scorecard</text><line x1="30" y1="32" x2="90" y2="32" stroke="#D0E8D5" stroke-width="0.8"/><text x="32" y="38" font-size="4" fill="#5A7D87" font-family="sans-serif">Deep Squat</text><text x="82" y="38" text-anchor="middle" font-size="5.5" fill="#1A6E3A" font-weight="700" font-family="sans-serif">2</text><text x="32" y="44" font-size="4" fill="#5A7D87" font-family="sans-serif">Hurdle Step</text><text x="82" y="44" text-anchor="middle" font-size="5.5" fill="#1A6E3A" font-weight="700" font-family="sans-serif">3</text><text x="32" y="50" font-size="4" fill="#5A7D87" font-family="sans-serif">Inline Lunge</text><text x="82" y="50" text-anchor="middle" font-size="5.5" fill="#1A6E3A" font-weight="700" font-family="sans-serif">2</text><circle cx="88" cy="34" r="7" fill="#1A6E3A"/><text x="88" y="37" text-anchor="middle" font-size="5.5" fill="#fff" font-weight="700" font-family="sans-serif">16</text><text x="88" y="41" text-anchor="middle" font-size="3" fill="#A8D4B0" font-family="sans-serif">/21</text></svg>`,
+fra:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="52" width="90" height="28" rx="4" fill="#1A3A4A" stroke="#028090" stroke-width="1.5"/><rect x="17" y="45" width="86" height="16" rx="3" fill="#0D2B38" stroke="#02C39A" stroke-width="1"/><line x1="34" y1="45" x2="34" y2="61" stroke="#028090" stroke-width="0.5" opacity=".6"/><line x1="51" y1="45" x2="51" y2="61" stroke="#028090" stroke-width="0.5" opacity=".6"/><line x1="68" y1="45" x2="68" y2="61" stroke="#028090" stroke-width="0.5" opacity=".6"/><line x1="85" y1="45" x2="85" y2="61" stroke="#028090" stroke-width="0.5" opacity=".6"/><line x1="17" y1="53" x2="103" y2="53" stroke="#028090" stroke-width="0.5" opacity=".6"/><ellipse cx="43" cy="53" rx="10" ry="5" fill="#02C39A" opacity=".3"/><ellipse cx="77" cy="53" rx="10" ry="5" fill="#02C39A" opacity=".3"/><circle cx="60" cy="53" r="3" fill="#02C39A" opacity=".8"/><circle cx="60" cy="53" r="6" fill="none" stroke="#02C39A" stroke-width="1" stroke-dasharray="2 2"/><rect x="32" y="62" width="56" height="14" rx="3" fill="#061218" stroke="#028090" stroke-width="1"/><text x="60" y="70" text-anchor="middle" font-size="5" fill="#028090" font-family="sans-serif">Balance Assessment</text><text x="60" y="76" text-anchor="middle" font-size="4.5" fill="#02C39A" font-family="sans-serif">Fall Risk: LOW</text><rect x="30" y="23" width="60" height="18" rx="4" fill="#0B2B3A" stroke="#028090" stroke-width="1"/><text x="60" y="32" text-anchor="middle" font-size="7" fill="#028090" font-weight="700" font-family="sans-serif">InBody</text><text x="60" y="39" text-anchor="middle" font-size="5" fill="#7AA8B2" font-family="sans-serif">FRA 510S</text></svg>`,
+zebris:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="50" width="104" height="32" rx="5" fill="#1A3A4A" stroke="#1A6E3A" stroke-width="1.5"/><rect x="10" y="42" width="100" height="18" rx="3" fill="#0D2B38" stroke="#1A6E3A" stroke-width="1"/><ellipse cx="38" cy="51" rx="12" ry="6" fill="#C0392B" opacity=".5"/><ellipse cx="38" cy="55" rx="6" ry="3" fill="#C0392B" opacity=".7"/><ellipse cx="82" cy="51" rx="12" ry="6" fill="#C0392B" opacity=".5"/><ellipse cx="82" cy="55" rx="6" ry="3" fill="#C0392B" opacity=".7"/><ellipse cx="34" cy="44" rx="4" ry="2" fill="#F9A825" opacity=".6"/><ellipse cx="78" cy="44" rx="4" ry="2" fill="#F9A825" opacity=".6"/><rect x="20" y="65" width="80" height="14" rx="3" fill="#061218" stroke="#1A6E3A" stroke-width="1"/><text x="60" y="72" text-anchor="middle" font-size="5" fill="#1A6E3A" font-family="sans-serif">Zebris Gait Analysis</text><text x="60" y="77" text-anchor="middle" font-size="4.5" fill="#02C39A" font-family="sans-serif">Sym: 94% | Cadence: 112</text><rect x="38" y="22" width="44" height="14" rx="3" fill="#0B2B3A" stroke="#1A6E3A" stroke-width="1"/><text x="60" y="32" text-anchor="middle" font-size="7" fill="#1A6E3A" font-weight="700" font-family="sans-serif">Zebris</text></svg>`,
+muse:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="52" rx="28" ry="32" fill="#E8D5C0" stroke="#C4A882" stroke-width="1"/><path d="M32,42 Q60,28 88,42" fill="none" stroke="#1A6E8A" stroke-width="7" stroke-linecap="round"/><path d="M32,42 Q60,28 88,42" fill="none" stroke="#02C39A" stroke-width="2" stroke-linecap="round" opacity=".6"/><circle cx="40" cy="43" r="5" fill="#1A6E8A" stroke="#02C39A" stroke-width="1"/><circle cx="60" cy="35" r="5" fill="#1A6E8A" stroke="#02C39A" stroke-width="1"/><circle cx="80" cy="43" r="5" fill="#1A6E8A" stroke="#02C39A" stroke-width="1"/><circle cx="40" cy="43" r="3" fill="#02C39A" opacity=".7"/><circle cx="60" cy="35" r="3" fill="#02C39A" opacity=".7"/><circle cx="80" cy="43" r="3" fill="#02C39A" opacity=".7"/><rect x="46" y="15" width="28" height="12" rx="3" fill="#0B2B3A" stroke="#1A6E8A" stroke-width="1"/><text x="60" y="24" text-anchor="middle" font-size="5.5" fill="#02C39A" font-weight="700" font-family="sans-serif">Calm: 78%</text></svg>`,
+cambridge:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="12" width="96" height="62" rx="5" fill="#1A2A3A" stroke="#1A6E8A" stroke-width="1.5"/><rect x="14" y="14" width="92" height="58" rx="4" fill="#0A1520"/><rect x="16" y="16" width="88" height="10" rx="2" fill="#0D2030"/><text x="60" y="24" text-anchor="middle" font-size="5.5" fill="#1A6E8A" font-weight="700" font-family="sans-serif">Cambridge Brain Sciences</text><rect x="16" y="29" width="26" height="20" rx="4" fill="#0D2030" stroke="#1A6E8A" stroke-width="1"/><text x="29" y="39" text-anchor="middle" font-size="4" fill="#7AA8B2" font-family="sans-serif">Working Memory</text><rect x="47" y="29" width="26" height="20" rx="4" fill="#0D2030" stroke="#02C39A" stroke-width="1"/><text x="60" y="39" text-anchor="middle" font-size="4" fill="#7AA8B2" font-family="sans-serif">Spatial Reasoning</text><rect x="78" y="29" width="26" height="20" rx="4" fill="#0D2030" stroke="#1A6E8A" stroke-width="1"/><text x="91" y="39" text-anchor="middle" font-size="4" fill="#7AA8B2" font-family="sans-serif">Attention Score</text><rect x="12" y="74" width="96" height="4" rx="1" fill="#1A2A3A"/><rect x="8" y="78" width="104" height="16" rx="4" fill="#1A2A3A" stroke="#1A6E8A" stroke-width="1"/></svg>`,
+dutchtest:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="25" width="80" height="50" rx="6" fill="#1A2A3A" stroke="#C0392B" stroke-width="1.5"/><rect x="22" y="27" width="76" height="46" rx="5" fill="#0D1E2A"/><text x="60" y="45" text-anchor="middle" font-size="10" fill="#C0392B" font-weight="700" font-family="sans-serif">DUTCH</text><text x="60" y="56" text-anchor="middle" font-size="5.5" fill="#7AA8B2" font-family="sans-serif">Cortisol Test</text><rect x="26" y="60" width="10" height="22" rx="5" fill="#E8D5C0" stroke="#C4A882" stroke-width="1"/><rect x="26" y="60" width="10" height="8" rx="3" fill="#C0392B"/><rect x="40" y="60" width="10" height="22" rx="5" fill="#E8D5C0" stroke="#C4A882" stroke-width="1"/><rect x="40" y="60" width="10" height="8" rx="3" fill="#F9A825"/><rect x="54" y="60" width="10" height="22" rx="5" fill="#E8D5C0" stroke="#C4A882" stroke-width="1"/><rect x="54" y="60" width="10" height="8" rx="3" fill="#028090"/><rect x="68" y="60" width="10" height="22" rx="5" fill="#E8D5C0" stroke="#C4A882" stroke-width="1"/><rect x="68" y="60" width="10" height="8" rx="3" fill="#C0392B"/></svg>`,
+tanita:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="58" width="96" height="26" rx="6" fill="#1A1A2A" stroke="#02C39A" stroke-width="1.5"/><rect x="14" y="50" width="92" height="16" rx="4" fill="#0D1520" stroke="#028090" stroke-width="1"/><ellipse cx="42" cy="58" rx="18" ry="6" fill="#02C39A" opacity=".15" stroke="#02C39A" stroke-width="0.8"/><ellipse cx="78" cy="58" rx="18" ry="6" fill="#02C39A" opacity=".15" stroke="#02C39A" stroke-width="0.8"/><rect x="30" y="65" width="60" height="15" rx="3" fill="#061218" stroke="#028090" stroke-width="1"/><text x="60" y="72" text-anchor="middle" font-size="5" fill="#028090" font-family="sans-serif">Body Composition</text><text x="60" y="78" text-anchor="middle" font-size="4.5" fill="#02C39A" font-family="sans-serif">BF: 22.4% | BMI: 23.1</text><text x="60" y="47" text-anchor="middle" font-size="6" fill="#02C39A" font-weight="700" font-family="sans-serif">Tanita MC-780</text></svg>`,
+kitchen:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="58" width="104" height="30" rx="4" fill="#8B6914" stroke="#6B4E14" stroke-width="1"/><rect x="8" y="55" width="104" height="8" rx="4" fill="#D4A843"/><rect x="15" y="40" width="45" height="16" rx="5" fill="#1A1A1A" stroke="#C0392B" stroke-width="1"/><circle cx="29" cy="48" r="6" fill="none" stroke="#C0392B" stroke-width="1.5"/><circle cx="47" cy="48" r="4" fill="none" stroke="#F9A825" stroke-width="1"/><ellipse cx="29" cy="42" rx="9" ry="3" fill="#5A7D87" stroke="#028090" stroke-width="1"/><rect x="20" y="32" width="18" height="12" rx="2" fill="#5A7D87" stroke="#028090" stroke-width="1"/><rect x="68" y="38" width="42" height="20" rx="3" fill="#D4A843" stroke="#8B6914" stroke-width="1"/><circle cx="76" cy="47" r="4" fill="#C0392B" opacity=".8"/><circle cx="84" cy="44" r="3" fill="#1A7048" opacity=".8"/><ellipse cx="93" cy="48" rx="5" ry="3" fill="#F9A825" opacity=".8"/><rect x="16" y="62" width="30" height="20" rx="3" fill="#fff" stroke="#028090" stroke-width="1"/><text x="31" y="70" text-anchor="middle" font-size="4.5" fill="#028090" font-weight="700" font-family="sans-serif">Nutrition</text><text x="31" y="76" text-anchor="middle" font-size="4" fill="#5A7D87" font-family="sans-serif">Anti-inflam.</text><text x="31" y="80" text-anchor="middle" font-size="4" fill="#1A7048" font-family="sans-serif">✓ Protocol</text></svg>`,
+withings:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="55" width="90" height="22" rx="6" fill="#1A1A2A" stroke="#5A7D87" stroke-width="1.5"/><rect x="17" y="47" width="86" height="14" rx="4" fill="#0D1520" stroke="#5A7D87" stroke-width="1"/><rect x="30" y="62" width="60" height="12" rx="3" fill="#061218" stroke="#5A7D87" stroke-width="1"/><text x="60" y="70" text-anchor="middle" font-size="5" fill="#5A7D87" font-family="sans-serif">72.4 kg</text><text x="60" y="73" text-anchor="middle" font-size="3.5" fill="#7AA8B2" font-family="sans-serif">BF 18.2% | BMR 1650</text><rect x="82" y="18" width="28" height="32" rx="8" fill="#1A1A2A" stroke="#5A7D87" stroke-width="1.5"/><rect x="84" y="20" width="24" height="28" rx="7" fill="#0D1520"/><circle cx="96" cy="32" r="10" fill="#0D1520" stroke="#5A7D87" stroke-width="1"/><text x="96" y="30" text-anchor="middle" font-size="4.5" fill="#5A7D87" font-family="sans-serif">HRV</text><text x="96" y="36" text-anchor="middle" font-size="6.5" fill="#fff" font-weight="700" font-family="sans-serif">62</text><polyline points="84,44 87,44 88,40 90,47 92,41 94,44 96,42 98,44 100,40 102,47 104,44 106,44" fill="none" stroke="#C0392B" stroke-width="1"/><text x="42" y="52" text-anchor="middle" font-size="4.5" fill="#5A7D87" font-weight="700" font-family="sans-serif">withings</text></svg>`,
+biostrap:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="32" y="42" width="56" height="36" rx="18" fill="#E8C9A8" stroke="#C4A078" stroke-width="1"/><rect x="20" y="50" width="80" height="18" rx="6" fill="#0B2B3A" stroke="#5A7D87" stroke-width="1.5"/><rect x="34" y="46" width="52" height="26" rx="6" fill="#111" stroke="#028090" stroke-width="1.5"/><circle cx="52" cy="68" r="4" fill="#02C39A" opacity=".8"/><circle cx="60" cy="68" r="4" fill="#028090" opacity=".8"/><circle cx="68" cy="68" r="4" fill="#02C39A" opacity=".8"/><rect x="37" y="50" width="46" height="14" rx="3" fill="#0D1520"/><text x="60" y="57" text-anchor="middle" font-size="5" fill="#5A7D87" font-family="sans-serif">Spot Check</text><text x="60" y="63" text-anchor="middle" font-size="7" fill="#02C39A" font-weight="700" font-family="sans-serif">rMSSD 52ms</text><rect x="28" y="14" width="64" height="22" rx="4" fill="#0B2B3A" stroke="#028090" stroke-width="1"/><text x="60" y="23" text-anchor="middle" font-size="5.5" fill="#028090" font-weight="700" font-family="sans-serif">Biostrap Kairos</text><text x="60" y="31" text-anchor="middle" font-size="4.5" fill="#7AA8B2" font-family="sans-serif">ECG-validated 2025</text></svg>`,
+dexa:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="55" width="104" height="12" rx="4" fill="#1A3A4A" stroke="#C0392B" stroke-width="1.5"/><ellipse cx="60" cy="52" rx="18" ry="5" fill="#E8C9A8" opacity=".7" stroke="#C4A082" stroke-width="0.8"/><rect x="42" y="42" width="36" height="12" rx="5" fill="#E8C9A8" opacity=".7" stroke="#C4A082" stroke-width="0.8"/><rect x="18" y="22" width="84" height="8" rx="4" fill="#1A1A2A" stroke="#C0392B" stroke-width="1.5"/><rect x="56" y="30" width="8" height="22" rx="3" fill="#1A3A4A" stroke="#C0392B" stroke-width="1"/><line x1="60" y1="30" x2="45" y2="52" stroke="#F9A825" stroke-width="0.8" opacity=".6"/><line x1="60" y1="30" x2="60" y2="53" stroke="#F9A825" stroke-width="1" opacity=".7"/><line x1="60" y1="30" x2="75" y2="52" stroke="#F9A825" stroke-width="0.8" opacity=".6"/><rect x="22" y="62" width="76" height="20" rx="4" fill="#061218" stroke="#C0392B" stroke-width="1"/><text x="60" y="71" text-anchor="middle" font-size="5" fill="#C0392B" font-family="sans-serif">DEXA Bone Density Scan</text><text x="38" y="79" text-anchor="middle" font-size="4.5" fill="#5A7D87" font-family="sans-serif">T-score: -0.8</text><text x="80" y="79" text-anchor="middle" font-size="4.5" fill="#5A7D87" font-family="sans-serif">BF: 18.4%</text><rect x="34" y="12" width="52" height="10" rx="3" fill="#C0392B"/><text x="60" y="19" text-anchor="middle" font-size="5.5" fill="#fff" font-weight="700" font-family="sans-serif">Referral Pathway</text></svg>`,
+imu:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="18" r="10" fill="#E8C9A8" stroke="#C4A082" stroke-width="1"/><rect x="50" y="28" width="20" height="28" rx="4" fill="#E8C9A8" stroke="#C4A082" stroke-width="1"/><rect x="52" y="42" width="16" height="10" rx="3" fill="#1A6E3A" stroke="#02C39A" stroke-width="1.5"/><text x="60" y="49" text-anchor="middle" font-size="4" fill="#fff" font-weight="700" font-family="sans-serif">IMU</text><rect x="32" y="28" width="12" height="24" rx="6" fill="#E8C9A8" stroke="#C4A082" stroke-width="1"/><rect x="76" y="28" width="12" height="24" rx="6" fill="#E8C9A8" stroke="#C4A082" stroke-width="1"/><rect x="44" y="56" width="12" height="8" rx="2" fill="#1A6E3A" stroke="#02C39A" stroke-width="1"/><rect x="64" y="56" width="12" height="8" rx="2" fill="#1A6E3A" stroke="#02C39A" stroke-width="1"/><rect x="44" y="56" width="10" height="28" rx="5" fill="#E8C9A8" stroke="#C4A082" stroke-width="1"/><rect x="66" y="56" width="10" height="28" rx="5" fill="#E8C9A8" stroke="#C4A082" stroke-width="1"/><path d="M68,47 Q80,40 90,42" fill="none" stroke="#02C39A" stroke-width="1" stroke-dasharray="3 2"/><circle cx="90" cy="42" r="3" fill="#02C39A" opacity=".8"/></svg>`,
+nutrition_icon:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="18" width="70" height="70" rx="5" fill="#fff" stroke="#1A7048" stroke-width="2"/><rect x="45" y="12" width="30" height="12" rx="6" fill="#1A7048"/><text x="60" y="38" text-anchor="middle" font-size="6" fill="#1A7048" font-weight="700" font-family="sans-serif">24-hr Dietary Recall</text><rect x="30" y="42" width="5" height="5" rx="1" fill="#02C39A"/><text x="38" y="48" font-size="4.5" fill="#0B2B3A" font-family="sans-serif">Vegetables &amp; Fruits</text><rect x="30" y="51" width="5" height="5" rx="1" fill="#02C39A"/><text x="38" y="57" font-size="4.5" fill="#0B2B3A" font-family="sans-serif">Protein sources</text><rect x="30" y="60" width="5" height="5" rx="1" fill="#02C39A"/><text x="38" y="66" font-size="4.5" fill="#0B2B3A" font-family="sans-serif">Grain &amp; carbohydrate</text><rect x="30" y="69" width="5" height="5" rx="1" fill="#F9A825"/><text x="38" y="75" font-size="4.5" fill="#0B2B3A" font-family="sans-serif">Fats &amp; oils</text><circle cx="80" cy="60" r="14" fill="none" stroke="#1A7048" stroke-width="1.5"/><path d="M80,60 L80,46 A14,14 0 0,1 94,60 Z" fill="#1A7048" opacity=".7"/><path d="M80,60 L94,60 A14,14 0 0,1 80,74 Z" fill="#02C39A" opacity=".7"/><text x="80" y="64" text-anchor="middle" font-size="5" fill="#fff" font-weight="700" font-family="sans-serif">MDS</text></svg>`,
+bodygem:`<svg viewBox="0 0 120 110" width="104" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="20" width="60" height="50" rx="10" fill="#0B2B3A" stroke="#B85C00" stroke-width="2"/><rect x="32" y="22" width="56" height="46" rx="9" fill="#061218"/><rect x="36" y="26" width="48" height="26" rx="4" fill="#0A1F2A" stroke="#B85C00" stroke-width="1"/><text x="60" y="36" text-anchor="middle" font-size="5.5" fill="#B85C00" font-family="sans-serif">RMR Result</text><text x="60" y="47" text-anchor="middle" font-size="11" fill="#F9A825" font-weight="700" font-family="sans-serif">1842</text><text x="60" y="53" text-anchor="middle" font-size="5" fill="#7AA8B2" font-family="sans-serif">kcal/day</text><ellipse cx="60" cy="73" rx="10" ry="6" fill="#1A3A4A" stroke="#B85C00" stroke-width="1.2"/><rect x="52" y="74" width="16" height="20" rx="4" fill="#B85C00" stroke="#F9A825" stroke-width="1"/><ellipse cx="60" cy="95" rx="8" ry="4" fill="#F9A825" opacity=".7"/></svg>`,
+};
+
+// ── DEVICE DATA ─────────────────────────────────────────────────────
+const TC={"Clinical Standard":"#028090","Clinical Grade":"#028090","Research Validated":"#028090","Research Grade":"#028090","Clinical Validated":"#028090","Gold Standard":"#C0392B","Clinical Gold Standard":"#C0392B","Gold Standard Reference":"#C0392B","Consumer / Wellness":"#02C39A","Wellness Grade":"#02C39A","Wellness / Research":"#02C39A","Clinical / Coaching":"#8B4FA0","Program Infrastructure":"#1A7048","Foundational":"#028090","Professional Grade":"#02C39A"};
+const PR={"Year 1 — Core":{bg:"#E3F9F0",c:"#0A7A4A"},"Year 1 — Pilot use":{bg:"#E3F9F0",c:"#0A7A4A"},"Year 1 — Optional":{bg:"#E8F6F5",c:"#028090"},"Year 1 — Facility":{bg:"#E8F6F5",c:"#028090"},"Optional / Backup":{bg:"#F4F9F9",c:"#5A7D87"},"Optional / Complement":{bg:"#F4F9F9",c:"#5A7D87"},"Optional / Engagement":{bg:"#F4F9F9",c:"#5A7D87"},"Optional / Home monitoring":{bg:"#F4F9F9",c:"#5A7D87"},"Red-flag use only":{bg:"#FDECEA",c:"#C0392B"},"Referral pathway":{bg:"#FDECEA",c:"#C0392B"},"Phase 2":{bg:"#FFF3E0",c:"#B85C00"}};
+const PO={"Year 1 — Core":0,"Year 1 — Pilot use":1,"Year 1 — Optional":2,"Year 1 — Facility":3,"Optional / Backup":4,"Optional / Complement":5,"Optional / Engagement":6,"Optional / Home monitoring":7,"Red-flag use only":8,"Referral pathway":9,"Phase 2":10};
+
+const AXES=[
+{id:"metabolic",label:"Metabolic",icon:"🔥",color:"#B85C00",bg:"#FFF3E0",desc:"Chuyển hóa, glucose, body composition, resting metabolic rate, vitality markers",devices:[
+{name:"InBody 570",brand:"InBody (Biospace) · South Korea",svg:"inbody",tier:"Clinical Standard",pri:"Year 1 — Core",cost:"$7,000–$15,000",rec:"—",url:"https://inbodyusa.com/products/inbody570/",url_label:"inbodyusa.com",specs:[["Công nghệ","DSM-BIA (Direct Segmental Multi-Frequency)"],["Tần số","5 kHz · 50 kHz · 500 kHz"],["Điểm tiếp xúc","8-point (2 tay + 2 chân)"],["Số phân đoạn","5 (RA, LA, Trunk, RL, LL)"],["Thời gian","45–60 giây"],["Kích thước","52.4×89.4×111.3 cm / ~26 kg"],["Phần mềm","LookinBody Web (cloud)"],["FDA Cleared","Có"],["Giá","~$7,000–$15,000"]],metrics:["Skeletal muscle mass (segmental)","Body fat & visceral fat","Total / ICW / ECW body water","BMR (Basal Metabolic Rate)","Skeletal muscle index (SMI)","ECW/TBW ratio","InBody Score (0–100)"],evidence:"Validated against DXA in multiple peer-reviewed studies. Used by NASA Johnson Space Center wellness program.",useCase:"Core device cho tất cả 4 pilots. Baseline & follow-up body composition tracking.",notes:"InBody 570 đủ cho Year 1. Upgrade lên 770 nếu cần Phase Angle & BIVA graph."},
+{name:"PNOĒ Metabolic Analyzer",brand:"PNOĒ Analytics · USA",svg:"pnoe",tier:"Clinical Grade",pri:"Year 1 — Core",cost:"$10,000–$15,000",rec:"+ software subscription",url:"https://pnoe.com/",url_label:"pnoe.com",specs:[["Công nghệ","Indirect calorimetry (breath analysis)"],["Biomarkers","23 biomarkers từ hơi thở"],["Thời gian","8–15 phút"],["FDA","510(k) cleared"],["Dashboard","225+ biomarker unified view"],["Outputs","VO₂ max, RMR, fat/carb ratio, threshold"],["Giá","~$10,000–$15,000 + SaaS sub"]],metrics:["VO₂ max (mL/kg/min)","Resting Metabolic Rate (kcal/day)","Fat & carb oxidation rates","Anaerobic threshold","Respiratory exchange ratio (RER)","Biological age estimate"],evidence:"Clinical-grade precision comparable to metabolic cart. FDA cleared. Used in longevity clinics globally.",useCase:"RMR + VO₂ max cho Metabolic Reset. Personalized nutrition prescription từ real data.",notes:"Integrates with Oura, WHOOP, blood tests. AI auto-generates meal plans."},
+{name:"Abbott Lingo CGM",brand:"Abbott Laboratories · USA",svg:"lingo",tier:"Consumer / Wellness",pri:"Year 1 — Pilot use",cost:"$50–$75 / sensor",rec:"per participant (14 ngày)",url:"https://www.hellolingo.com/",url_label:"hellolingo.com",specs:[["Công nghệ","Electrochemical CGM sensor"],["Thời gian","14 ngày liên tục"],["Tần số đọc","Mỗi 1 phút"],["FDA","OTC cleared 2024 (non-diabetic)"],["Phạm vi","40–400 mg/dL"],["Chi phí/cohort","~$2–3K (20 participants × 2)"],["Giá","~$50–$75/sensor"]],metrics:["Real-time glucose (mg/dL, every 1 min)","Time-in-range (TIR) %","Glucose variability (CV%)","Post-meal excursion","Response to exercise"],evidence:"Built on FreeStyle Libre (6M+ users). FDA-cleared OTC Sept 2024. MARD <10% validated.",useCase:"CGM monitoring cho Metabolic Reset pilot để observe glucose response.",notes:"Not yet OTC in Vietnam. Dexcom Stelo là alternative."},
+{name:"Microlife BodyGem",brand:"Microlife · Switzerland",svg:"bodygem",tier:"Clinical Validated",pri:"Optional / Backup",cost:"$1,200–$2,000",rec:"~$15/mouthpiece",url:"https://www.measurermr.com/bodygem-resting-metabolic-rate-device",url_label:"measurermr.com",specs:[["Công nghệ","Handheld indirect calorimetry"],["Output","RMR (kcal/day)"],["Thời gian","5–10 phút"],["Validated vs","Douglas Bag gold standard"],["Giá","~$1,200–$2,000"]],metrics:["Resting Metabolic Rate (kcal/day)","VO₂ at rest","Daily calorie needs"],evidence:"Validated against Douglas Bag method.",useCase:"Backup portable RMR testing khi PNOĒ không available.",notes:"Không cần nếu đã có PNOĒ."},
+]},
+{id:"stress",label:"Stress & Sleep",icon:"🌙",color:"#5C3B8A",bg:"#F0EAF8",desc:"HRV, autonomic balance, sleep architecture, stress load, recovery, cortisol patterns",devices:[
+{name:"Oura Ring 4",brand:"Oura Health · Finland/USA",svg:"oura",tier:"Research Validated",pri:"Year 1 — Core",cost:"$299–$349 / ring",rec:"$5.99/month/ring",url:"https://ouraring.com/",url_label:"ouraring.com",specs:[["Sensors","PPG (finger) + NTC temp + accel + gyro"],["HRV","rMSSD (5-min nocturnal average)"],["Nhiệt độ","±0.1°C resolution"],["Chống nước","100m waterproof"],["Pin","7–8 ngày"],["Validation","536 nights vs ECG — #1 accuracy 2025"],["Giá","$299–$349 + $5.99/month"]],metrics:["HRV rMSSD — #1 accuracy 2025","RHR (resting heart rate)","Sleep stages (Light/Deep/REM/Awake)","Sleep latency & efficiency","Body temperature deviation","Readiness Score (0–100)","Cumulative Stress (2025)","Resilience grading","SpO₂","Respiratory rate"],evidence:"2025 Physiological Society study (536 nights): Oura Gen4 CCC=0.99 for HRV — highest vs WHOOP, Garmin, Polar.",useCase:"PRIMARY wearable cho Stress–Sleep Recovery pilot. Pool 10–15 rings.",notes:"Finger = more accurate PPG. 2025: Cumulative Stress & Resilience grading."},
+{name:"WHOOP 4.0 / 5.0",brand:"WHOOP · USA",svg:"whoop",tier:"Research Validated",pri:"Year 1 — Optional",cost:"$30–$44/month",rec:"hardware included in sub",url:"https://www.whoop.com/",url_label:"whoop.com",specs:[["Sensors","PPG (5 LEDs) + accel + gyro + EDA"],["HRV","rMSSD from deep sleep"],["Strain","0–21 cardiovascular load"],["Chống nước","IP68"],["Healthspan","Pace-of-aging metric (2025)"],["Giá","$30/month (One) / $44 (Peak)"]],metrics:["Recovery Score (0–100%)","Strain Score (0–21)","HRV from deep sleep","Resting HR","Sleep performance","Skin conductance (EDA)","Healthspan pace-of-aging (2025)"],evidence:"HRV CCC=0.94 in 2025 study. 2025 added Healthspan aging metric. Used at SHA wellness resorts.",useCase:"Alternative to Oura cho active participants. Better strain tracking.",notes:"Subscription includes free hardware upgrades. Healthspan metric aligns with CHI Center mission."},
+{name:"Polar H10 Chest Strap",brand:"Polar Electro · Finland",svg:"polar",tier:"Gold Standard Reference",pri:"Year 1 — Core",cost:"$90–$130",rec:"—",url:"https://www.polar.com/us-en/sensors/h10-heart-rate-sensor/",url_label:"polar.com",specs:[["Công nghệ","Dry ECG electrodes"],["Sampling","1000 Hz ECG-quality"],["Gold standard","Criterion in 2024–2025 HRV studies"],["Kết nối","Bluetooth LE + ANT+"],["Pin","400 hours (CR2032)"],["Chống nước","IPX7"],["Giá","~$90–$130"]],metrics:["R-R intervals (ms precision)","RMSSD / SDNN / pNN50","LF/HF spectral analysis","5-min resting HRV protocol"],evidence:"Used as gold standard criterion device in multiple 2024–2025 HRV validation studies.",useCase:"Clinical HRV spot checks. Cross-validates Oura data. Mua 2–3 cho clinic.",notes:"Pair với HRV4Training Pro app ($9.99/month) for team dashboard."},
+{name:"WatchPAT One",brand:"Itamar Medical · Israel",svg:"watchpat",tier:"Clinical Grade",pri:"Red-flag use only",cost:"$150–$350 / test",rec:"per test (selective)",url:"https://itamar-medical.com/watchpat-one/",url_label:"itamar-medical.com",specs:[["Công nghệ","Peripheral Arterial Tonometry (PAT)"],["Components","Wrist + finger probe + chest sensor"],["FDA","510(k) — home sleep testing"],["Diagnosis","OSA + CSA sleep apnea"],["Validation","Meta-analysis 909 patients vs PSG"],["Giá","~$150–$350/test"]],metrics:["AHI (Apnea-Hypopnea Index)","RDI","Sleep stages","SpO₂","Snoring level","Body position"],evidence:"FDA-cleared. Validated vs PSG in 909-patient meta-analysis.",useCase:"Selective: severe sleep fragmentation + suspected OSA.",notes:"Red-flag protocol only. Not routine."},
+{name:"HeartMath EmWave Pro",brand:"HeartMath Institute · USA",svg:"heartmath",tier:"Clinical / Coaching",pri:"Year 1 — Core",cost:"$299 (Pro) / $129 (mobile)",rec:"—",url:"https://store.heartmath.com/emwave-pro.html",url_label:"heartmath.com",specs:[["Công nghệ","PPG ear clip → HRV coherence"],["Coherence","Real-time 0.1 Hz resonant frequency"],["Clinics","Used in 14,000+ healthcare facilities"],["Kết nối","USB (Pro) / Bluetooth (mobile)"],["Giá","Pro: $299; Inner Balance: $129"]],metrics:["Real-time HRV coherence ratio","Coherence score (0–16/session)","Autonomic balance visualization","Stress response pattern"],evidence:"Published research: stress, anxiety, hypertension, cardiac rehab. 14,000+ facilities.",useCase:"HRV biofeedback training sessions. Teaches real-time autonomic self-regulation.",notes:"Core INTERVENTION device — not just assessment."},
+]},
+{id:"cognitive",label:"Cognitive",icon:"🧠",color:"#1A6E8A",bg:"#E3F4FA",desc:"Attention, memory, executive function, processing speed, cognitive fatigue, brain vitality",devices:[
+{name:"CNS Vital Signs (CNSVS)",brand:"CNS Vital Signs · USA",svg:"cnsvs",tier:"Clinical Standard",pri:"Year 1 — Core",cost:"$99–$150/month",rec:"clinic license (unlimited)",url:"https://www.cnsvs.com/",url_label:"cnsvs.com",specs:[["Platform","Cloud-based, web browser"],["Duration","20–30 phút"],["Precision","Millisecond (ms) reaction time"],["Clinicians","14,000+ globally"],["MCI screening","Validated"],["Pricing","~$99–$150/month unlimited"]],metrics:["Neurocognitive Index (NCI)","Verbal & visual memory","Sustained attention (CPT)","Processing speed","Executive function (Stroop)","Cognitive flexibility","Motor & psychomotor speed"],evidence:"Validated vs WAIS, WMS, RBANS. 14,000+ clinicians. Millisecond precision.",useCase:"PRIMARY cognitive assessment cho Cognitive Decline pilot. Baseline → follow-up tracking.",notes:"Flat fee unlimited tests. Auto-generates PDF reports."},
+{name:"MoCA Digital / XpressO",brand:"MoCA Cognition · Canada",svg:"moca",tier:"Clinical Gold Standard",pri:"Year 1 — Core",cost:"Free–$500/year",rec:"paper free; digital: license",url:"https://mocacognition.com/",url_label:"mocacognition.com",specs:[["Duration","10 phút"],["Score","0–30 (MCI cut-off ≤25)"],["Sensitivity MCI","87%"],["Exclusion","Score <20 = exclude from pilot"],["Languages","140+, 100+ countries"],["Paper","Free — mocatest.org"],["Giá","Digital: ~$500/year"]],metrics:["Total MoCA score (/30)","8 cognitive domains","Brain Health Score (2025 Lancet)"],evidence:"Gold standard MCI screening globally since 2000. XpressO self-admin validated 2024.",useCase:"Gate screen & exclusion criteria for ALL pilot participants.",notes:"Paper = free. Use as gate → CNSVS for domain detail."},
+{name:"Cambridge Brain Sciences",brand:"Cambridge Cognition · UK",svg:"cambridge",tier:"Research Grade",pri:"Optional / Complement",cost:"Contact vendor",rec:"clinic license",url:"https://www.cambridgecognition.com/cambridge-brain-sciences/",url_label:"cambridgecognition.com",specs:[["Subtests","12 gamified cognitive tasks"],["Duration","30 phút"],["Equivalence","= 2–3 hour neuropsych battery"],["Task completions","10M+ globally"],["Remote","Fully self-administered"]],metrics:["Reasoning & problem solving","Spatial working memory","Episodic memory","Sustained attention","Verbal ability","Planning efficiency"],evidence:"10M+ completions. Battery = 2–3h neuropsych testing in 30 min.",useCase:"Complement CNSVS. Self-administered at-home follow-up.",notes:"Strong for remote assessment between clinic visits."},
+{name:"Muse S Gen 2 Headband",brand:"InteraXon · Canada",svg:"muse",tier:"Wellness / Research",pri:"Optional / Engagement",cost:"$350–$400",rec:"—",url:"https://choosemuse.com/products/muse-s-gen-2",url_label:"choosemuse.com",specs:[["EEG","7-channel dry electrodes"],["Sampling","256 Hz EEG"],["Signal","Consumer-grade (relative state)"],["Kết nối","Bluetooth"],["Pin","10+ hours"],["Giá","~$350–$400"]],metrics:["Brain state (calm/neutral/active)","Delta/Theta/Alpha/Beta power","Meditation quality score","Sleep EEG proxy"],evidence:"Validated in meditation and sleep research. Not clinical EEG.",useCase:"EEG biofeedback trong Meditation/Sound/Sleep Room.",notes:"Engagement tool, not primary assessment."},
+]},
+{id:"movement",label:"Movement",icon:"⚡",color:"#1A6E3A",bg:"#E3F5EC",desc:"Gait, balance, mobility, posture, functional strength, pain patterns, fall risk",devices:[
+{name:"FMS Kit",brand:"Functional Movement Systems · USA",svg:"fms",tier:"Clinical Standard",pri:"Year 1 — Core",cost:"$250–$300",rec:"—",url:"https://functionalmovement.com/store/fms-kit",url_label:"functionalmovement.com",specs:[["Structure","7 movement patterns + 3 clearing tests"],["Scoring","0–3 per pattern"],["Cut-off","≤14 = elevated injury risk"],["Duration","15–20 phút"],["Reliability","ICC intra: 0.87 / inter: 0.84"],["Studies","100+ peer-reviewed"],["Giá","~$250–$300"]],metrics:["Deep squat","Hurdle step","Inline lunge","Shoulder mobility","Active straight-leg raise","Trunk stability push-up","Rotary stability","Total FMS (/21)","Pain flags","L/R asymmetry"],evidence:"FMS ≤14 = significantly elevated injury risk. 100+ published studies.",useCase:"Baseline screening cho tất cả Movement pilot participants.",notes:"Highest ROI/dollar. 1-day FMS cert required."},
+{name:"InBody FRA 510S",brand:"InBody · South Korea",svg:"fra",tier:"Clinical Grade",pri:"Year 1 — Core",cost:"$5,000–$8,000",rec:"—",url:"https://inbodyusa.com/products/fra-510s/",url_label:"inbodyusa.com",specs:[["Công nghệ","Dual force plates (L/R)"],["Sampling","100 Hz force"],["FDA","510(k) cleared"],["Measurement","CoP trajectory & sway"],["Giá","~$5,000–$8,000"]],metrics:["Fall Risk Score","Sway area (cm²)","Sway velocity (cm/s)","Weight distribution (% L/R)","Limits of stability","Postural stability index"],evidence:"FDA 510(k) cleared. Validated against clinical balance standards.",useCase:"Balance & fall risk cho Movement pilot. Also for Cognitive Decline (cognitive-motor link).",notes:"Same InBody ecosystem (LookinBody software). Key for 50+ participants."},
+{name:"Zebris FDM Platform",brand:"Zebris Medical · Germany",svg:"zebris",tier:"Research Grade",pri:"Phase 2",cost:"$8,000–$40,000",rec:"—",url:"https://www.zebris.de/en/medical/products/systems-for-treadmill/",url_label:"zebris.de",specs:[["Sensors","5,000+ pressure cells"],["Sampling","100 Hz dynamic gait"],["Area","500×400 mm (static)"],["Software","WinFDM — 3D visualization"],["Giá","Static: ~$8–15K; Treadmill: ~$20–40K"]],metrics:["Dynamic plantar pressure (3D)","Stride length & cadence","Gait symmetry index","Foot pronation/supination","Center of pressure path"],evidence:"Clinical gold standard for gait and plantar pressure analysis globally.",useCase:"Advanced gait analysis for Movement pilot Phase 2.",notes:"Phase 2. Year 1: FMS + FRA đủ."},
+{name:"Dorsavi / Noraxon IMU",brand:"Dorsavi (AU) / Noraxon (USA)",svg:"imu",tier:"Research / Clinical",pri:"Phase 2",cost:"$3,000–$15,000",rec:"—",url:"https://dorsavi.com/",url_label:"dorsavi.com",specs:[["Công nghệ","IMU (6-DOF sensors)"],["Sampling","200–1000 Hz"],["Wireless","Bluetooth / RF"],["Validated vs","3D motion capture gold standard"],["Giá","$3–15K system"]],metrics:["Joint angles 3D","Movement quality score","Symmetry indices L/R","Lumbar load","Stride biomechanics"],evidence:"Validated against 3D motion capture. Used in rehab, occupational health, sports.",useCase:"Dynamic movement quality. Phase 2.",notes:"Phase 2 only. FMS + FRA + basic gait đủ cho Year 1."},
+{name:"DEXA Scan (Referral)",brand:"Hologic / GE · via hospital",svg:"dexa",tier:"Gold Standard",pri:"Referral pathway",cost:"$100–$200 / scan",rec:"via partner hospital",url:"https://www.hologic.com/hologic-products/diagnostics-imaging/bone-health",url_label:"hologic.com",specs:[["Công nghệ","Dual-energy X-ray absorptiometry"],["Radiation","~1–10 μSv"],["Duration","10–20 phút"],["Accuracy","Gold standard body comp & bone density"],["Giá","~$100–$200/scan"]],metrics:["Bone mineral density (T-score, Z-score)","Total lean & fat mass","Visceral fat area","Appendicular lean mass index"],evidence:"Gold standard body composition and bone density.",useCase:"Optional for Metabolic Reset participants with bone concerns or 50+.",notes:"Referral pathway only — CHI Center không sở hữu máy."},
+]},
+{id:"recovery",label:"Recovery",icon:"⚕️",color:"#5A7D87",bg:"#E8F6F5",desc:"HRV recovery, biofeedback, resilience markers, inflammation proxies, autonomic function",devices:[
+{name:"Biostrap Kairos",brand:"Biostrap · USA",svg:"biostrap",tier:"Research Grade",pri:"Year 1 — Optional",cost:"~$200",rec:"—",url:"https://biostrap.com/product/kairos/",url_label:"biostrap.com",specs:[["Sensors","PPG (green/red/IR) + accelerometer"],["Feature","Spot Check — 3-min HRV"],["Metric","rMSSD"],["Validation","2025 Georgia Southern Univ. vs ECG"],["Giá","~$200"]],metrics:["rMSSD (ms)","HF power","Resting heart rate","Recovery readiness index"],evidence:"2025 Georgia Southern validation vs ECG (Sensors journal, 2025).",useCase:"Daily morning HRV spot-check protocol.",notes:"HRV4Training + Polar H10 is validated alternative."},
+{name:"Withings Body Scan",brand:"Withings · France",svg:"withings",tier:"Wellness Grade",pri:"Optional / Home monitoring",cost:"$279–$399",rec:"—",url:"https://www.withings.com/us/en/body-scan",url_label:"withings.com",specs:[["Scale sensors","8-electrode BIA + ECG + neural impedance"],["Watch sensors","PPG + ECG + SpO₂ + EDA"],["ECG","CE + FDA cleared"],["Nerve activity","Unique nerve conduction measurement"],["Giá","Body Scan: $399; ScanWatch: $279"]],metrics:["Body composition (BIA)","Medical-grade ECG","SpO₂","Skin conductance (EDA)","Nerve conduction velocity","HRV","Sleep"],evidence:"ScanWatch ECG FDA + CE cleared. Body Scan includes nerve activity (unique).",useCase:"Multi-metric home monitoring between clinical visits.",notes:"Not replacement for InBody or Oura. Home extension only."},
+{name:"DUTCH / ZRT Cortisol Test",brand:"Precision Analytical / ZRT Lab",svg:"dutchtest",tier:"Clinical Lab",pri:"Red-flag use only",cost:"$150–$300 / test",rec:"selective use only",url:"https://dutchtest.com/",url_label:"dutchtest.com",specs:[["Collection","Dried urine (DUTCH) or saliva (ZRT)"],["Time points","4 collections / day"],["Turnaround","5–7 business days"],["Analytes","Cortisol, DHEA-S, CAR, metabolites"],["Giá","~$150–$300/test"]],metrics:["Diurnal cortisol curve (4-point)","Cortisol awakening response (CAR)","DHEA-S","Free cortisol/cortisone ratio"],evidence:"DUTCH and ZRT widely used in functional medicine for HPA axis.",useCase:"Selective: severely disrupted sleep + very low HRV + high stress.",notes:"Red-flag protocol trigger. Clinician order required in Vietnam."},
+]},
+{id:"nutrition",label:"Nutrition",icon:"🥗",color:"#1A7048",bg:"#E3F5ED",desc:"Nutritional status, energy metabolism, dietary patterns, gut health, micronutrient screening",devices:[
+{name:"Nutrition Interview & Dietary Recall",brand:"Standardized tools (WHO / Chitta SOP)",svg:"nutrition_icon",tier:"Foundational",pri:"Year 1 — Core",cost:"Staff time only",rec:"—",url:"https://www.fao.org/3/x9892e/x9892e04.htm",url_label:"fao.org (WHO dietary method)",specs:[["Protocol","24-hour Dietary Recall (WHO)"],["Tools","FFQ + Mediterranean Diet Score + DQI"],["Duration","30–45 phút"],["Cost","Staff time only — tools free"],["Language","Vietnamese + English (bilingual SOP)"]],metrics:["24-hour dietary recall","Mediterranean Diet Score (MDS)","Dietary Quality Index (DQI)","Eating behavior patterns","Hydration status","Supplement inventory"],evidence:"WHO gold-standard dietary assessment. MDS and DQI validated in large-scale epidemiology.",useCase:"Baseline nutrition for ALL participants. Feeds Metabolic Reset prescription.",notes:"Zero device cost. Built into standard intake SOP. Bilingual Chitta SOP."},
+{name:"Tanita MC-780",brand:"Tanita Corporation · Japan",svg:"tanita",tier:"Professional Grade",pri:"Year 1 — Optional",cost:"$1,200–$2,500",rec:"—",url:"https://www.tanita.com/en/products/body-composition-monitors/",url_label:"tanita.com",specs:[["Công nghệ","Multi-frequency BIA (8-electrode)"],["Frequencies","5 kHz, 50 kHz, 250 kHz"],["Duration","30 giây"],["Giá","~$1,200–$2,500"]],metrics:["Body weight","BMI","Skeletal muscle mass","Body fat %","Visceral fat rating","BMR","Body age"],evidence:"Professional-grade BIA, 30+ years in market.",useCase:"Budget BIA if InBody not approved. High-frequency weekly check-ins.",notes:"Decision: IF InBody approved → Tanita not needed."},
+{name:"Open Kitchen Studio",brand:"Custom facility (Floor 7, CHI Center)",svg:"kitchen",tier:"Program Infrastructure",pri:"Year 1 — Facility",cost:"$5,000–$15,000 setup",rec:"consumables",url:"https://www.goldringcenter.tulane.edu/culinary-medicine",url_label:"goldringcenter.tulane.edu",specs:[["Location","Nutrition/Vitality Zone, Floor 7"],["Capacity","6–8 participants/workshop"],["Programs","Metabolic Reset, Stress–Sleep nutrition"],["Evidence","Harvard Culinary Medicine, Tulane research"],["Cost","~$5,000–$15,000 setup"]],metrics:["Dietary behavior change","Recipe adherence","Anti-inflammatory food adoption","Glycemic awareness"],evidence:"Culinary medicine = superior behavior change vs counseling alone (Harvard, Tulane).",useCase:"Nutrition education workshops for Metabolic Reset & Stress–Sleep participants.",notes:"Unique CHI Center differentiator."},
+]},
+];
+
+const CD=[
+{axis:"Metabolic 🔥",ak:"Metabolic",ac:"#B85C00",name:"InBody 570 / 770",tier:"Clinical Standard",tc:"#028090",pri:"Year 1 — Core",ct:"one-time",cl:7000,ch:15000,cd:"$7,000–$15,000",rec:"—",note:"Flagship body comp. InBody 570 đủ cho Year 1."},
+{axis:"Metabolic 🔥",ak:"Metabolic",ac:"#B85C00",name:"PNOĒ Metabolic Analyzer",tier:"Clinical Grade",tc:"#028090",pri:"Year 1 — Core",ct:"one-time+sub",cl:10000,ch:15000,cd:"$10,000–$15,000",rec:"+ software sub",note:"RMR + VO₂. Most comprehensive metabolic device."},
+{axis:"Metabolic 🔥",ak:"Metabolic",ac:"#B85C00",name:"Abbott Lingo CGM",tier:"Consumer / Wellness",tc:"#02C39A",pri:"Year 1 — Pilot use",ct:"per-use",cl:50,ch:75,cd:"$50–$75/sensor",rec:"per participant (14d)",note:"20p × 2 sensors ≈ $2–3K/cohort."},
+{axis:"Metabolic 🔥",ak:"Metabolic",ac:"#B85C00",name:"Microlife BodyGem",tier:"Clinical Validated",tc:"#028090",pri:"Optional / Backup",ct:"one-time",cl:1200,ch:2000,cd:"$1,200–$2,000",rec:"~$15/mouthpiece",note:"Backup RMR. Không cần nếu có PNOĒ."},
+{axis:"Stress & Sleep 🌙",ak:"Stress",ac:"#5C3B8A",name:"Oura Ring 4",tier:"Research Validated",tc:"#028090",pri:"Year 1 — Core",ct:"per-unit+sub",cl:299,ch:349,cd:"$299–$349/ring",rec:"$5.99/month/ring",note:"#1 HRV & sleep 2025. Pool 10–15 rings."},
+{axis:"Stress & Sleep 🌙",ak:"Stress",ac:"#5C3B8A",name:"WHOOP 4.0 / 5.0",tier:"Research Validated",tc:"#028090",pri:"Year 1 — Optional",ct:"subscription",cl:30,ch:44,cd:"$30–$44/month",rec:"hardware included",note:"Alternative Oura. Healthspan aging metric 2025."},
+{axis:"Stress & Sleep 🌙",ak:"Stress",ac:"#5C3B8A",name:"Polar H10 Chest Strap",tier:"Gold Standard Reference",tc:"#C0392B",pri:"Year 1 — Core",ct:"one-time",cl:90,ch:130,cd:"$90–$130",rec:"—",note:"ECG gold standard. Mua 2–3 cho clinic."},
+{axis:"Stress & Sleep 🌙",ak:"Stress",ac:"#5C3B8A",name:"WatchPAT One",tier:"Clinical Grade",tc:"#028090",pri:"Red-flag use only",ct:"per-use",cl:150,ch:350,cd:"$150–$350/test",rec:"selective",note:"OSA screening. Red-flag only."},
+{axis:"Stress & Sleep 🌙",ak:"Stress",ac:"#5C3B8A",name:"HeartMath EmWave Pro",tier:"Clinical / Coaching",tc:"#8B4FA0",pri:"Year 1 — Core",ct:"one-time",cl:299,ch:299,cd:"$299",rec:"—",note:"HRV biofeedback. Teaches self-regulation."},
+{axis:"Cognitive 🧠",ak:"Cognitive",ac:"#1A6E8A",name:"CNS Vital Signs (CNSVS)",tier:"Clinical Standard",tc:"#028090",pri:"Year 1 — Core",ct:"subscription",cl:99,ch:150,cd:"$99–$150/month",rec:"unlimited tests",note:"PRIMARY cognitive platform."},
+{axis:"Cognitive 🧠",ak:"Cognitive",ac:"#1A6E8A",name:"MoCA Digital / XpressO",tier:"Clinical Gold Standard",tc:"#C0392B",pri:"Year 1 — Core",ct:"free/low",cl:0,ch:500,cd:"Free–$500/year",rec:"paper free; digital license",note:"Gate screen. Paper = free."},
+{axis:"Cognitive 🧠",ak:"Cognitive",ac:"#1A6E8A",name:"Cambridge Brain Sciences",tier:"Research Grade",tc:"#028090",pri:"Optional / Complement",ct:"subscription",cl:0,ch:0,cd:"Contact vendor",rec:"clinic license",note:"Remote follow-up complement."},
+{axis:"Cognitive 🧠",ak:"Cognitive",ac:"#1A6E8A",name:"Muse S Headband",tier:"Wellness / Research",tc:"#02C39A",pri:"Optional / Engagement",ct:"one-time",cl:350,ch:400,cd:"$350–$400",rec:"—",note:"EEG biofeedback engagement."},
+{axis:"Movement ⚡",ak:"Movement",ac:"#1A6E3A",name:"FMS Kit",tier:"Clinical Standard",tc:"#028090",pri:"Year 1 — Core",ct:"one-time",cl:250,ch:300,cd:"$250–$300",rec:"—",note:"Highest ROI/dollar."},
+{axis:"Movement ⚡",ak:"Movement",ac:"#1A6E3A",name:"InBody FRA 510S",tier:"Clinical Grade",tc:"#028090",pri:"Year 1 — Core",ct:"one-time",cl:5000,ch:8000,cd:"$5,000–$8,000",rec:"—",note:"Balance & fall risk. FDA cleared."},
+{axis:"Movement ⚡",ak:"Movement",ac:"#1A6E3A",name:"Zebris FDM Platform",tier:"Research Grade",tc:"#028090",pri:"Phase 2",ct:"one-time",cl:8000,ch:40000,cd:"$8,000–$40,000",rec:"—",note:"Static ~$8K; Treadmill ~$20–40K."},
+{axis:"Movement ⚡",ak:"Movement",ac:"#1A6E3A",name:"Dorsavi / Noraxon IMU",tier:"Research / Clinical",tc:"#028090",pri:"Phase 2",ct:"one-time",cl:3000,ch:15000,cd:"$3,000–$15,000",rec:"—",note:"Phase 2 upgrade."},
+{axis:"Movement ⚡",ak:"Movement",ac:"#1A6E3A",name:"DEXA Scan (Referral)",tier:"Gold Standard",tc:"#C0392B",pri:"Referral pathway",ct:"per-use",cl:100,ch:200,cd:"$100–$200/scan",rec:"via partner hospital",note:"Referral pathway only."},
+{axis:"Recovery ⚕️",ak:"Recovery",ac:"#5A7D87",name:"Biostrap Kairos",tier:"Research Grade",tc:"#028090",pri:"Year 1 — Optional",ct:"one-time",cl:200,ch:200,cd:"$200",rec:"—",note:"ECG-validated 2025."},
+{axis:"Recovery ⚕️",ak:"Recovery",ac:"#5A7D87",name:"Withings Body Scan",tier:"Wellness Grade",tc:"#02C39A",pri:"Optional / Home monitoring",ct:"one-time",cl:279,ch:399,cd:"$279–$399",rec:"—",note:"Multi-metric home monitoring."},
+{axis:"Recovery ⚕️",ak:"Recovery",ac:"#5A7D87",name:"DUTCH / ZRT Cortisol",tier:"Clinical Lab",tc:"#C0392B",pri:"Red-flag use only",ct:"per-use",cl:150,ch:300,cd:"$150–$300/test",rec:"selective",note:"HPA axis. Red-flag only."},
+{axis:"Nutrition 🥗",ak:"Nutrition",ac:"#1A7048",name:"Nutrition Interview SOP",tier:"Foundational",tc:"#028090",pri:"Year 1 — Core",ct:"free",cl:0,ch:0,cd:"Staff time only",rec:"—",note:"WHO standard. Free."},
+{axis:"Nutrition 🥗",ak:"Nutrition",ac:"#1A7048",name:"Tanita MC-780",tier:"Professional Grade",tc:"#02C39A",pri:"Year 1 — Optional",ct:"one-time",cl:1200,ch:2500,cd:"$1,200–$2,500",rec:"—",note:"Budget BIA option."},
+{axis:"Nutrition 🥗",ak:"Nutrition",ac:"#1A7048",name:"Open Kitchen Studio",tier:"Program Infrastructure",tc:"#1A7048",pri:"Year 1 — Facility",ct:"one-time",cl:5000,ch:15000,cd:"$5,000–$15,000",rec:"consumables",note:"Culinary medicine lab."},
+];
+
+let curAx="metabolic",exp=null,curTab="d";
+let fax="all",fpr="all",srt="priority";
+
+const PO2={"Year 1 — Core":0,"Year 1 — Pilot use":1,"Year 1 — Optional":2,"Year 1 — Facility":3,"Optional / Backup":4,"Optional / Complement":5,"Optional / Engagement":6,"Optional / Home monitoring":7,"Red-flag use only":8,"Referral pathway":9,"Phase 2":10};
+
+function showTab(t,btn){
+  curTab=t;
+  document.querySelectorAll('.tt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('dtab').style.display=t==='d'?'':'none';
+  document.getElementById('ctab').style.display=t==='c'?'':'none';
+  document.getElementById('abar').style.display=t==='d'?'flex':'none';
+}
+
+function buildAbar(){
+  document.getElementById('abar').innerHTML=AXES.map(a=>`<button class="at${a.id===curAx?' on':''}" onclick="swAx('${a.id}',this)"
+    style="${a.id===curAx?`border-bottom-color:${a.color};color:${a.color};background:${a.bg}`:''}">
+    ${a.icon}&nbsp;${a.label}
+    <span class="cnt-badge" style="background:${a.color}">${a.devices.length}</span>
+  </button>`).join('');
+}
+
+function swAx(id,btn){
+  curAx=id;exp=null;
+  document.querySelectorAll('.at').forEach(b=>{b.classList.remove('on');b.style.cssText='';});
+  const a=AXES.find(x=>x.id===id);
+  btn.classList.add('on');
+  btn.style.borderBottomColor=a.color;
+  btn.style.color=a.color;
+  btn.style.background=a.bg;
+  rdDev();
+}
+
+function tog(i){exp=exp===i?null:i;rdDev();}
+
+function rdDev(){
+  const a=AXES.find(x=>x.id===curAx);
+  document.getElementById('dtab').innerHTML=`
+    <div class="axis-desc" style="background:${a.bg};border-color:${a.color}">
+      <strong style="color:${a.color}">${a.icon} ${a.label} Axis — </strong>${a.desc}
+    </div>
+    <div class="legend">
+      ${[["#028090","Clinical/Research Grade"],["#C0392B","Gold Standard Reference"],["#02C39A","Consumer/Wellness Grade"]].map(([c,l])=>`<div class="legend-item"><span class="leg-dot" style="background:${c}"></span>${l}</div>`).join('')}
+    </div>
+    ${a.devices.map((d,i)=>rdCard(d,i,a)).join('')}
+    <div class="footer-dark">
+      <div class="footer-head">NGUYÊN TẮC LỰA CHỌN THIẾT BỊ — CHI CENTER</div>
+      ${["Evidence first: Ưu tiên thiết bị có validation peer-reviewed, không chạy theo marketing claims.","Clinical grade ≠ hospital grade: CHI Center cần clinical-validated, không nhất thiết FDA-cleared class II cho mọi use case.","Tiered investment: Core Year 1 (InBody, PNOĒ, Oura, CNSVS, FMS). Advanced devices Phase 2.","Data integration: Ưu tiên devices có API/export để feed vào CHI Center Data Room & Dashboard v1.","Claim boundary: Thiết bị CHI Center dùng để SCREEN & TRACK — không để diagnose. Kết quả với interpretive context."].map((p,i)=>`<div class="footer-row"><span style="color:#02C39A;font-weight:700;flex-shrink:0">${i+1}.</span>${p}</div>`).join('')}
+    </div>`;
+}
+
+function rdCard(d,i,a){
+  const tc=TC[d.tier]||"#028090";
+  const open=exp===i;
+  const ps=PR[d.pri]||{bg:"#F4F9F9",c:"#5A7D87"};
+  const pills=d.metrics.slice(0,4).map(m=>`<span class="mp" style="color:${a.color};background:${a.bg}">${m}</span>`).join('');
+  const more=d.metrics.length>4?`<span style="font-size:10px;color:#5A7D87;padding:2px 4px">+${d.metrics.length-4}</span>`:'';
+  const detail=open?`<div class="dexp">
+    <div class="exp-grid">
+      <div>
+        <div class="sec-title" style="color:${a.color};border-color:${a.color}">🔧 THÔNG SỐ KỸ THUẬT</div>
+        <table class="specs">${d.specs.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>
+      </div>
+      <div>
+        <div class="sec-title" style="color:${a.color};border-color:${a.color}">📊 METRICS ĐO LƯỜNG</div>
+        ${d.metrics.map(m=>`<div style="display:flex;gap:5px;margin-bottom:5px;font-size:12px;line-height:1.4"><span style="color:${a.color};flex-shrink:0">›</span>${m}</div>`).join('')}
+        <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div style="background:#F4F9F9;border-radius:5px;padding:8px 10px"><div style="font-size:9px;color:#5A7D87;margin-bottom:2px;text-transform:uppercase">Chi phí</div><div style="font-size:11px;font-weight:700;color:${d.ch>=10000?"#C0392B":d.ch>=1000?"#B85C00":"#1A7048"}">${d.cost}</div></div>
+          <div style="background:#F4F9F9;border-radius:5px;padding:8px 10px"><div style="font-size:9px;color:#5A7D87;margin-bottom:2px;text-transform:uppercase">Định kỳ</div><div style="font-size:11px;font-weight:700;color:#5A7D87">${d.rec}</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+      <div class="ev-box"><div class="ev-title">📋 EVIDENCE BASE</div><div class="ev-body">${d.evidence}</div></div>
+      <div class="uc-box" style="background:${a.bg}"><div class="uc-title" style="color:${a.color}">🎯 USE CASE TẠI CHI CENTER</div><div class="uc-body">${d.useCase}</div></div>
+    </div>
+    <div class="note-box"><strong style="color:#B85C00">⚡ Ghi chú: </strong>${d.notes}</div>
+    <div class="src-box"><strong>🔗 Nguồn tham khảo:</strong> <a href="${d.url}" target="_blank" rel="noopener noreferrer">${d.url}</a></div>
+  </div>`:'';
+  return`<div class="dcard" style="border-left-color:${tc}${open?`;border-color:${a.color};box-shadow:0 3px 16px ${a.color}18`:''}" id="card-${i}">
+    <button class="dcard-head" onclick="tog(${i})" aria-expanded="${open}">
+      <div class="dimg">${SVG[d.svg]||`<div style="font-size:32px">${a.icon}</div>`}
+        <span class="dimg-src">${d.url_label||''}</span>
+      </div>
+      <div class="dinfo">
+        <div class="dname">${d.name}</div>
+        <div class="dbrand">${d.brand}</div>
+        <div class="dbadges">
+          <span class="pill" style="background:${tc}">${d.tier}</span>
+          <span class="pri-tag" style="background:${ps.bg};color:${ps.c}">${d.pri}</span>
+        </div>
+        <div class="mpills">${pills}${more}</div>
+      </div>
+      <div class="dcaret">${open?'▲':'▼'}</div>
+    </button>
+    ${detail}
+  </div>`;
+}
+
+function rdCost(){
+  let data=[...CD]
+    .filter(d=>fax==='all'||d.ak===fax)
+    .filter(d=>fpr==='all'||d.pri.startsWith(fpr));
+  if(srt==='priority') data.sort((a,b)=>(PO2[a.pri]??99)-(PO2[b.pri]??99));
+  else if(srt==='axis') data.sort((a,b)=>a.axis.localeCompare(b.axis));
+  else if(srt==='cost_asc') data.sort((a,b)=>a.cl-b.cl);
+  else if(srt==='cost_desc') data.sort((a,b)=>b.ch-a.ch);
+  const pu=d=>['per-use','subscription','free/low','per-unit+sub'].includes(d.ct);
+  document.getElementById('ctab').innerHTML=`
+    <div class="bg4">
+      ${[["Year 1 Core CapEx","$36K–$42K","thiết bị one-time","#028090","#E8F6F5","#02809028"],["Year 1 Recurring","~$200–$500/mo","CNSVS + Oura subs","#5C3B8A","#F0EAF8","#5C3B8A28"],["Per-pilot add-ons","~$2K–$5K","CGM + lab/cohort","#B85C00","#FFF3E0","#B85C0028"],["Phase 2 devices","$25K–$60K","Zebris + IMU + advanced","#C0392B","#FDECEA","#C0392B28"]].map(([l,v,s,c,bg,b])=>`<div class="bc" style="background:${bg};border:1px solid ${b}"><div class="bc-label">${l}</div><div class="bc-val" style="color:${c}">${v}</div><div class="bc-sub">${s}</div></div>`).join('')}
+    </div>
+    <div class="warn"><strong style="color:#B85C00">⚡ Lưu ý về giá: </strong>Giá USD tham chiếu quốc tế. Tại Việt Nam có thể chênh lệch do thuế nhập khẩu, distributor margin, tỷ giá. InBody, Tanita, Polar đã có distributor tại Việt Nam. Lấy báo giá chính thức trước khi phê duyệt ngân sách.</div>
+    <div class="filters">
+      <label>Trục:</label>
+      <select onchange="fax=this.value;rdCost()">
+        <option value="all">Tất cả</option>
+        ${["Metabolic","Stress","Cognitive","Movement","Recovery","Nutrition"].map(k=>`<option value="${k}">${k}</option>`).join('')}
+      </select>
+      <label>Ưu tiên:</label>
+      <select onchange="fpr=this.value;rdCost()">
+        <option value="all">Tất cả</option>
+        ${[["Year 1","Year 1"],["Optional","Optional"],["Phase 2","Phase 2"],["Red-flag","Red-flag"],["Referral","Referral"]].map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}
+      </select>
+      <label>Sắp xếp:</label>
+      <select onchange="srt=this.value;rdCost()">
+        <option value="priority">Theo ưu tiên</option>
+        <option value="axis">Theo trục</option>
+        <option value="cost_asc">Giá ↑</option>
+        <option value="cost_desc">Giá ↓</option>
+      </select>
+      <span style="font-size:11px;color:#5A7D87;margin-left:auto">${data.length} thiết bị</span>
+    </div>
+    <div class="tw"><table class="ct">
+      <thead><tr><th>Thiết bị</th><th>Trục</th><th>Evidence Tier</th><th>Ưu tiên</th><th>Chi phí 1 lần</th><th>Định kỳ / Per-use</th><th>Nguồn</th><th>Ghi chú</th></tr></thead>
+      <tbody>${data.map(d=>{
+        const ps=PR[d.pri]||{bg:"#F4F9F9",c:"#5A7D87"};
+        const p=pu(d);
+        const cc=d.ch>=10000?"#C0392B":d.ch>=1000?"#B85C00":"#1A7048";
+        const axObj=AXES.find(a=>a.devices.find(dev=>dev.name===d.name||dev.name.startsWith(d.name.split('/')[0].trim())));
+        const devObj=axObj?.devices.find(dev=>dev.name===d.name||dev.name.startsWith(d.name.split('/')[0].trim()));
+        return`<tr>
+          <td style="font-weight:600;color:#0B2B3A;min-width:130px">${d.name}</td>
+          <td><span style="font-size:11px;font-weight:600;color:${d.ac};white-space:nowrap">${d.axis}</span></td>
+          <td><span class="pill" style="background:${d.tc}">${d.tier}</span></td>
+          <td><span class="pri-tag" style="background:${ps.bg};color:${ps.c};white-space:nowrap">${d.pri}</span></td>
+          <td style="white-space:nowrap">${p?`<span style="color:#5A7D87;font-style:italic">—</span>`:`<strong style="color:${cc}">${d.cd}</strong>`}</td>
+          <td style="white-space:nowrap;color:${p?"#5C3B8A":"#5A7D87"};font-weight:${p?600:400}">${p?d.cd:d.rec}</td>
+          <td style="font-size:11px">${devObj?.url?`<a href="${devObj.url}" target="_blank" rel="noopener noreferrer" style="color:#028090">${devObj.url_label||'Link'}</a>`:'—'}</td>
+          <td style="font-size:11px;color:#5A7D87;max-width:150px;line-height:1.4">${d.note}</td>
+        </tr>`;}).join('')}
+      </tbody>
+    </table></div>
+    <div class="bundle">
+      <div class="bundle-head">📦  YEAR 1 RECOMMENDED DEVICE BUNDLE — CHI CENTER</div>
+      <div class="bundle-cols">
+        <div class="bcol" style="border:1px solid #02809040">
+          <div style="font-size:11px;font-weight:700;color:#028090;margin-bottom:10px">Core Clinical Devices (One-time CapEx)</div>
+          ${[["InBody 570","~$8,000"],["PNOĒ Metabolic Analyzer","~$12,000"],["InBody FRA 510S","~$6,000"],["Polar H10 × 3","~$360"],["HeartMath EmWave Pro × 2","~$600"],["FMS Kit","~$280"],["Muse S × 2 (optional)","~$750"],["Open Kitchen Studio","~$8,000"]].map(([n,c])=>`<div class="brow"><span style="color:#A8CCD2">${n}</span><span style="color:#fff;font-weight:600">${c}</span></div>`).join('')}
+          <div class="btotal"><span style="color:#028090">TỔNG CapEx</span><span style="color:#02C39A;font-size:13px">~$36K–$42K</span></div>
+        </div>
+        <div class="bcol" style="border:1px solid #5C3B8A40">
+          <div style="font-size:11px;font-weight:700;color:#5C3B8A;margin-bottom:10px">Per-Participant &amp; Recurring (Year 1)</div>
+          ${[["Oura Ring 4 × 15 (pilot pool)","~$5,000 + $90/mo"],["CNSVS clinic license","~$1,200/yr"],["MoCA Digital license","~$500/yr"],["Abbott Lingo CGM (Metabolic cohort)","~$2,000–$3,000"],["WatchPAT (red-flag, est. 5/year)","~$750"],["DUTCH cortisol (selective)","~$1,000"]].map(([n,c])=>`<div class="brow"><span style="color:#A8CCD2">${n}</span><span style="color:#fff;font-weight:600">${c}</span></div>`).join('')}
+          <div class="btotal"><span style="color:#5C3B8A">TỔNG / NĂM</span><span style="color:#02C39A;font-size:13px">~$10K–$12K/year</span></div>
+        </div>
+      </div>
+      <div style="margin-top:13px;font-size:11px;color:#7AA8B2;line-height:1.7">
+        * Tổng Year 1 ước tính: <strong style="color:#02C39A">$46,000–$54,000</strong> (device bundle, không gồm nội thất Floor 7).
+        Phase 2: thêm ~$25,000–$55,000 (Zebris FDM + IMU system).
+      </div>
+    </div>`;
+}
+
+buildAbar(); rdDev(); rdCost();
+</script>
+</body>
+</html>
